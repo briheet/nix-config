@@ -44,6 +44,10 @@
 
         # Zen-specific
         "zen.view.compact" = true;
+
+        # Open links as normal tabs: no Glance preview, no "Little Zen" popup window
+        "zen.glance.enabled" = false;
+        "zen.little-window.enabled" = false;
       };
 
       presets.catppuccin = {

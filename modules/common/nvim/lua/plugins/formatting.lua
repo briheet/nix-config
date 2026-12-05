@@ -16,7 +16,7 @@ return {
       typescript = { "prettier" },
       typescriptreact = { "prettier" },
       json = { "prettier" },
-      yaml = { "prettier" },
+      yaml = { "yamlfmt" }, -- Google's dedicated YAML formatter (pkgs.yamlfmt)
       markdown = { "prettier" },
     },
     format_on_save = { timeout_ms = 1000, lsp_format = "fallback" },

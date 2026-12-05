@@ -95,7 +95,7 @@
       # Fast key repeat (held j/k): ~225 ms delay, then ~30 ms per repeat
       InitialKeyRepeat = 15;
       KeyRepeat = 2;
-      _HIHideMenuBar = true;
+      #     _HIHideMenuBar = true;
 
       # Inverse scrolling
       "com.apple.swipescrolldirection" = false;
@@ -103,6 +103,8 @@
 
     # Dock stuff
     defaults.dock.autohide = true;
+    # Don't auto-reorder Spaces by recent use (AeroSpace works better with a stable order).
+    defaults.dock.mru-spaces = false;
 
     # Keyboard stuff
     keyboard = {

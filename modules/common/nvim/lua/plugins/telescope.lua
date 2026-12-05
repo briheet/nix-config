@@ -30,6 +30,13 @@ return {
           n = { ["J"] = scroll_preview(3), ["K"] = scroll_preview(-3) }, -- picker normal mode (Esc once)
         },
       },
+      -- LSP result lists (gd, grr, gri, grt) open in normal mode: pick with j/k, no typing first
+      pickers = {
+        lsp_definitions = { initial_mode = "normal" },
+        lsp_references = { initial_mode = "normal" },
+        lsp_implementations = { initial_mode = "normal" },
+        lsp_type_definitions = { initial_mode = "normal" },
+      },
     })
     require("telescope").load_extension("fzf")
   end,

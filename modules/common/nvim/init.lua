@@ -1,15 +1,27 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 vim.opt.mouse = "a"
+vim.opt.clipboard = "unnamedplus" -- y/p use the macOS clipboard (deletes also overwrite it)
 vim.opt.number = true         -- current line shows its absolute number
 vim.opt.relativenumber = true -- other lines show their distance from it
 vim.opt.signcolumn = "yes"    -- always reserve the git/diagnostic column so text never shifts
-vim.opt.cursorline = true     -- highlight the current line
+vim.opt.cursorline = true     -- only for the line number: the line itself is not marked
+vim.opt.cursorlineopt = "number"
 vim.opt.ignorecase = true     -- /foo matches Foo and FOO ...
 vim.opt.smartcase = true      -- ... unless the search has a capital: /Foo matches only Foo
 vim.opt.scrolloff = 999 -- keep the cursor centred; j/k scroll the text behind it
 vim.opt.splitright = true -- :vsplit opens the new window on the right (and moves there)
 vim.opt.splitbelow = true -- :split opens it below
+vim.opt.equalalways = false -- a split only divides the current window; others keep their size (Ctrl-w = evens them)
+vim.opt.cmdheight = 0 -- no command-line row (removes the gap above tmux); noice.nvim shows ':' as a popup instead
+vim.opt.autoread = true -- reload a buffer when its file changed on disk (if it has no unsaved edits)
+
+-- Trigger that reload on focus/buffer switch (autoread alone only acts on certain commands).
+vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "TermClose", "TermLeave" }, {
+  callback = function()
+    if vim.fn.mode() ~= "c" then vim.cmd.checktime() end
+  end,
+})
 vim.keymap.set("n", "<leader>\\", "<cmd>vsplit<cr>", { desc = "Split side by side" })
 vim.keymap.set("n", "<leader>-", "<cmd>split<cr>", { desc = "Split below" })
 

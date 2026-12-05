@@ -1,12 +1,18 @@
--- Statusline: one bar for all splits, catppuccin colours.
+-- Statusline: one bar for all splits, Black Metal colours.
 -- mode | branch, diff (+~-), diagnostics | relative path [+] ... LSP | filetype | % | line:col
 return {
   "nvim-lualine/lualine.nvim",
   dependencies = { "nvim-tree/nvim-web-devicons" },
   event = "VeryLazy",
-  opts = {
+  -- A function (not a table) so the require runs at load time, after the
+  -- colorscheme's priority=1000 setup. The plugin's "black_metal" lualine theme
+  -- is broken upstream (its black_metal.lua requires "_black-metal" with a
+  -- hyphen, but the file is "_black_metal.lua"), so pass the theme table from
+  -- the working module directly instead of the name.
+  opts = function()
+    return {
     options = {
-      theme = "catppuccin",
+      theme = require("lualine.themes._black_metal").get(),
       globalstatus = true,
       component_separators = "",
       section_separators = { left = "", right = "" },
@@ -37,5 +43,6 @@ return {
       lualine_y = { "progress" },
       lualine_z = { "location" },
     },
-  },
+    }
+  end,
 }

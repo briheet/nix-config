@@ -4,6 +4,9 @@
   osConfig ? { },
   ...
 }:
+let
+  palette = import ./burzum-palette.nix;
+in
 {
   programs.nushell = {
     enable = true;
@@ -115,35 +118,9 @@
       # banner_highlight2: $nord15
       # }
 
-      # Official Catppuccin Mocha theme
-      # https://github.com/catppuccin/nushell (themes/catppuccin_mocha.nu)
+      # Black Metal (Burzum) palette: modules/common/burzum-palette.nix
       let theme = {
-        rosewater: "#f5e0dc"
-        flamingo: "#f2cdcd"
-        pink: "#f5c2e7"
-        mauve: "#cba6f7"
-        red: "#f38ba8"
-        maroon: "#eba0ac"
-        peach: "#fab387"
-        yellow: "#f9e2af"
-        green: "#a6e3a1"
-        teal: "#94e2d5"
-        sky: "#89dceb"
-        sapphire: "#74c7ec"
-        blue: "#89b4fa"
-        lavender: "#b4befe"
-        text: "#cdd6f4"
-        subtext1: "#bac2de"
-        subtext0: "#a6adc8"
-        overlay2: "#9399b2"
-        overlay1: "#7f849c"
-        overlay0: "#6c7086"
-        surface2: "#585b70"
-        surface1: "#45475a"
-        surface0: "#313244"
-        base: "#1e1e2e"
-        mantle: "#181825"
-        crust: "#11111b"
+${lib.concatStringsSep "\n" (lib.mapAttrsToList (name: hex: "        ${name}: \"${hex}\"") palette)}
       }
 
       let scheme = {
@@ -286,33 +263,33 @@
         selected_cell: { bg: $theme.blue fg: $theme.base }
       }
 
-      # Catppuccin Mocha. Nord (previous) values kept in comments.
+      # Black Metal (Burzum) file colours (burzum-palette.nix, as r;g;b)
       $env.LS_COLORS = (
         [
-          "di=1;38;2;137;180;250"   # blue      (was 129;161;193)
-          "ln=1;38;2;137;220;235"   # sky       (was 136;192;208)
-          "so=38;2;245;194;231"     # pink      (was 180;142;173)
-          "pi=38;2;148;226;213"     # teal      (was 143;188;187)
-          "ex=1;38;2;166;227;161"   # green     (was 163;190;140)
-          "bd=38;2;249;226;175"     # yellow    (was 235;203;139)
-          "cd=38;2;249;226;175"     # yellow    (was 235;203;139)
-          "or=1;38;2;243;139;168"   # red       (was 191;97;106)
-          "mi=1;38;2;243;139;168"   # red       (was 191;97;106)
-          "*.tar=38;2;250;179;135"  # peach     (was 208;135;112)
-          "*.tgz=38;2;250;179;135"
-          "*.zip=38;2;250;179;135"
-          "*.gz=38;2;250;179;135"
-          "*.bz2=38;2;250;179;135"
-          "*.xz=38;2;250;179;135"
-          "*.7z=38;2;250;179;135"
-          "*.jpg=38;2;203;166;247"  # mauve     (was 180;142;173)
-          "*.jpeg=38;2;203;166;247"
-          "*.png=38;2;203;166;247"
-          "*.gif=38;2;203;166;247"
-          "*.svg=38;2;203;166;247"
-          "*.mp3=38;2;235;160;172"  # maroon    (was 163;190;140)
-          "*.flac=38;2;235;160;172"
-          "*.wav=38;2;235;160;172"
+          "di=1;38;2;153;187;170"   # dirs: yellow #99bbaa
+          "ln=1;38;2;170;170;170"   # links: teal #aaaaaa
+          "so=38;2;153;153;153"     # sockets: mauve #999999
+          "pi=38;2;170;170;170"     # pipes
+          "ex=1;38;2;221;238;204"   # executables: green #ddeecc
+          "bd=38;2;153;187;170"
+          "cd=38;2;153;187;170"
+          "or=1;38;2;95;135;135"    # broken links: red #5f8787
+          "mi=1;38;2;95;135;135"
+          "*.tar=38;2;136;136;136"  # archives: blue #888888
+          "*.tgz=38;2;136;136;136"
+          "*.zip=38;2;136;136;136"
+          "*.gz=38;2;136;136;136"
+          "*.bz2=38;2;136;136;136"
+          "*.xz=38;2;136;136;136"
+          "*.7z=38;2;136;136;136"
+          "*.jpg=38;2;153;153;153"  # images: mauve #999999
+          "*.jpeg=38;2;153;153;153"
+          "*.png=38;2;153;153;153"
+          "*.gif=38;2;153;153;153"
+          "*.svg=38;2;153;153;153"
+          "*.mp3=38;2;110;76;76"    # audio: maroon #6e4c4c
+          "*.flac=38;2;110;76;76"
+          "*.wav=38;2;110;76;76"
         ]
         | str join ":"
       )
@@ -332,6 +309,9 @@
 
       alias lz = lazygit
       alias vi = nvim
+      # mosh with predictive local echo always on (smooth typing over laggy/jittery links)
+      # `^mosh` forces the external binary so the alias doesn't recurse into itself.
+      alias mosh = ^mosh --predict=always
 
       # Pull a project's changes from the GPU box (~/work/<project>) back to this machine.
       #   gpu-pull                   # project named after the current directory, synced into it

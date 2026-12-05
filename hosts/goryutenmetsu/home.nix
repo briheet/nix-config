@@ -10,14 +10,14 @@
     ../../modules/common/yazi.nix
     ../../modules/common/helix.nix
     ../../modules/common/tmux.nix
-    ../../modules/darwin/aerospace.nix
+    #    ../../modules/darwin/aerospace.nix
     ../../modules/darwin/wallpaper.nix
-    ../../modules/darwin/sketchybar.nix
+    #    ../../modules/darwin/sketchybar.nix
     ../../modules/common/ghostty.nix
-    ../../modules/common/zellij.nix
+    #    ../../modules/common/zellij.nix
     ../../modules/common/zoxide.nix
     ../../modules/darwin/zen-browser.nix
-    ../../modules/darwin/rex.nix
+    #    ../../modules/darwin/rex.nix
     ../../modules/common/nvim.nix
   ];
 

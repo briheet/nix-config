@@ -115,7 +115,7 @@
         # ubuntu gpu box: standalone home-manager on top of the stock image
         gpu = home-manager.lib.homeManagerConfiguration {
           pkgs = import nixpkgs {
-            system = "x86_64-linux";
+            system = "aarch64-linux";
             config.allowUnfree = true;
           };
           extraSpecialArgs = { inherit inputs; };

@@ -1,47 +1,7 @@
 { pkgs, lib, ... }:
 
 let
-  expert =
-    let
-      version = "0.2.2";
-      assets = {
-        aarch64-darwin = {
-          name = "expert_darwin_arm64";
-          hash = "sha256-Bx6glOUAo/Kta387FjRlDWBhsR+O+Yp7/pcmUGMZxYI=";
-        };
-        x86_64-darwin = {
-          name = "expert_darwin_amd64";
-          hash = "sha256-d6T/sscOVoHz6N4o0cRX3actXdeCbEPBNIZS6xf+HpE=";
-        };
-        x86_64-linux = {
-          name = "expert_linux_amd64";
-          hash = "sha256-Rh21r0afWljXJ2JPJl3L1htFrDFeeQlyijUPu+CcLHA=";
-        };
-        aarch64-linux = {
-          name = "expert_linux_arm64";
-          hash = "sha256-hSQJ+e3t9OZTw6/3CKDfyW11etDoe0+/SVbGl+HgX70=";
-        };
-      };
-      asset = assets.${pkgs.stdenv.hostPlatform.system};
-      binary = pkgs.fetchurl {
-        url = "https://github.com/expert-lsp/expert/releases/download/v${version}/${asset.name}";
-        inherit (asset) hash;
-      };
-    in
-    pkgs.runCommand "expert-${version}" { meta.mainProgram = "expert"; } ''
-      install -Dm755 ${binary} $out/bin/expert
-    '';
-
-  expertShell = pkgs.writeShellScript "expert-shell" ''
-    cd "$EXPERT_PROJECT_ROOT" && eval "$(${lib.getExe pkgs.direnv} export bash 2>/dev/null)"
-    exec ${lib.getExe pkgs.bash} --noprofile --norc -c "''${@: -1}"
-  '';
-
-  expertElixir = pkgs.beamMinimalPackages.elixir_1_19.overrideAttrs (old: {
-    env = old.env // {
-      ERL_COMPILER_OPTIONS = "[debug_info]";
-    };
-  });
+  inherit (import ./expert-lsp.nix { inherit pkgs lib; }) expert expertShell initOptions;
 
   prettierFormatter = parser: {
     command = "prettier";
@@ -356,11 +316,7 @@ in
       args = [ "--stdio" ];
       environment.SHELL = "${expertShell}";
       timeout = 120;
-      config = {
-        elixirExecutablePath = lib.getExe' expertElixir "elixir";
-        erlangExecutablePath = lib.getExe' pkgs.beamMinimalPackages.erlang "erl";
-        elixirSourcePath = "${expertElixir.src}";
-      };
+      config = initOptions;
     };
 
     languages.language-server.zls = {

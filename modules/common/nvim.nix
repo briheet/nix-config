@@ -1,32 +1,33 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 {
   programs.neovim = {
     enable = true;
-    defaultEditor = true; # $EDITOR / $VISUAL = nvim
-
-    # No remote-plugin providers; Lua plugins don't need them.
+    defaultEditor = true;
     withRuby = false;
     withPython3 = false;
 
-    # git: lazy.nvim; tree-sitter: building parsers; ripgrep/fd: telescope;
-    # nixfmt: conform
+    # tools nvim and its plugins call
     extraPackages = with pkgs; [
       git
       tree-sitter
       ripgrep
       fd
       nixfmt
-      # language servers only nvim uses (the rest are in helix.nix home.packages)
       lua-language-server
       bash-language-server
-      vscode-langservers-extracted # jsonls
+      vscode-langservers-extracted
       yaml-language-server
+      yamlfmt # YAML formatter used by conform (lua/plugins/formatting.lua)
     ];
 
-    # Lua setup
     initLua = builtins.readFile ./nvim/init.lua;
   };
 
-  # Plugin specs: modules/common/nvim/lua/plugins/*.lua
-  xdg.configFile."nvim/lua".source = ./nvim/lua;
+  xdg.configFile = {
+    "nvim/lua" = {
+      source = ./nvim/lua;
+      recursive = true;
+    };
+    "nvim/lua/nixcfg.lua".text = "return " + lib.generators.toLua { } (import ./nvim/nixcfg.nix { inherit pkgs lib; });
+  };
 }

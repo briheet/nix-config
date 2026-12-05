@@ -1,5 +1,5 @@
 # Standalone home-manager profile for the Ubuntu GPU box (no NixOS, no nix-darwin)
-{ ... }: {
+{ pkgs, ... }: {
   imports = [
     ../../modules/common/nushell.nix
     ../../modules/linux/nushell.nix
@@ -15,9 +15,15 @@
   ];
 
   home = {
-    username = "ubuntu";
-    homeDirectory = "/home/ubuntu";
+    username = "briheet";
+    homeDirectory = "/home/briheet";
     stateVersion = "26.05";
+    # Ghostty terminfo only (not the GUI app) so `tmux attach` / ssh work from a
+    # Ghostty terminal on the Mac without "missing or unsuitable terminal: xterm-ghostty".
+    packages = [ pkgs.ghostty.terminfo ];
+    # ncurses only auto-checks ~/.terminfo and TERMINFO_DIRS; point the latter at the
+    # nix profile (where ghostty.terminfo lands) plus the system dirs.
+    sessionVariables.TERMINFO_DIRS = "$HOME/.nix-profile/share/terminfo:/usr/share/terminfo:/etc/terminfo:/lib/terminfo";
   };
 
   # Non-NixOS Linux: sets XDG_DATA_DIRS etc. so nix-installed apps integrate with Ubuntu

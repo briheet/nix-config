@@ -8,5 +8,9 @@ return {
     keymap = { preset = "default" },
     completion = { documentation = { auto_show = true } },
     sources = { default = { "lsp", "path", "snippets", "buffer" } },
+    -- Pure-Lua fuzzy matcher: skips downloading/verifying the prebuilt Rust
+    -- binary, whose checksum check is buggy (fails on a byte-identical hash with
+    -- a trailing newline). Slightly slower on huge lists; unnoticeable in use.
+    fuzzy = { implementation = "lua" },
   },
 }

@@ -7,7 +7,6 @@
 
       # font-family = "Iosevka Nerd Font";
       font-size = 13;
-      # macos-titlebar-style = "hidden";
       cursor-style-blink = false;
 
       # background-opacity = 0.9;
@@ -21,7 +20,7 @@
       # Theme stuff
       # Previously: theme = "Nord";
       # theme = "Catppuccin Mocha";
-      theme = "Black Metal";
+      theme = "Black Metal (Burzum)"; # matches nvim's black-metal burzum
 
       # Previous custom theme:
       /*

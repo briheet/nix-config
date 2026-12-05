@@ -1,7 +1,8 @@
 { lib, pkgs, ... }:
 
 let
-  delta = "${lib.getExe pkgs.delta} --dark --paging=never --syntax-theme='Catppuccin Mocha'";
+  c = import ./burzum-palette.nix;
+  delta = "${lib.getExe pkgs.delta} --dark --paging=never --syntax-theme=ansi";
 in
 {
   programs.lazygit = {
@@ -23,7 +24,7 @@ in
         scrollOffMargin = 5;
         wrapLinesInDiffView = true;
 
-        # Catppuccin Mocha (https://github.com/catppuccin/lazygit)
+        # Black Metal (Burzum): modules/common/burzum-palette.nix
         #
         # Nord (previous theme):
         #   activeBorderColor = [ "#88c0d0" "bold" ];
@@ -39,24 +40,18 @@ in
         #   markedBaseCommitFgColor = [ "#ebcb8b" ];
         #   markedBaseCommitBgColor = [ "#434c5e" ];
         theme = {
-          activeBorderColor = [
-            "#a6e3a1" # green
-            "bold"
-          ];
-          inactiveBorderColor = [ "#a6adc8" ]; # subtext0
-          searchingActiveBorderColor = [
-            "#f9e2af" # yellow
-            "bold"
-          ];
-          optionsTextColor = [ "#89b4fa" ]; # blue
-          selectedLineBgColor = [ "#313244" ]; # surface0
-          inactiveViewSelectedLineBgColor = [ "#313244" ]; # surface0
-          defaultFgColor = [ "#cdd6f4" ]; # text
-          unstagedChangesColor = [ "#f38ba8" ]; # red
-          cherryPickedCommitFgColor = [ "#89b4fa" ]; # blue
-          cherryPickedCommitBgColor = [ "#45475a" ]; # surface1
-          markedBaseCommitFgColor = [ "#f9e2af" ]; # yellow
-          markedBaseCommitBgColor = [ "#45475a" ]; # surface1
+          activeBorderColor = [ c.green "bold" ];
+          inactiveBorderColor = [ c.surface2 ];
+          searchingActiveBorderColor = [ c.yellow "bold" ];
+          optionsTextColor = [ c.subtext1 ];
+          selectedLineBgColor = [ c.surface0 ];
+          inactiveViewSelectedLineBgColor = [ c.surface0 ];
+          defaultFgColor = [ c.text ];
+          unstagedChangesColor = [ c.red ];
+          cherryPickedCommitFgColor = [ c.yellow ];
+          cherryPickedCommitBgColor = [ c.surface1 ];
+          markedBaseCommitFgColor = [ c.green ];
+          markedBaseCommitBgColor = [ c.surface1 ];
         };
       };
 
@@ -67,12 +62,12 @@ in
         # Cycle with Lazygit's existing renderer binding (|).
         diffRenderers = [
           {
-            name = "Catppuccin unified"; # was: Nord unified
+            name = "Unified";
             colorArg = "always";
             command = "${delta} --line-numbers";
           }
           {
-            name = "Catppuccin side-by-side"; # was: Nord side-by-side
+            name = "Side-by-side";
             colorArg = "always";
             command = "${delta} --side-by-side --line-numbers";
           }

@@ -1,5 +1,6 @@
-{ lib, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 let
+  sketchybar = config.programs.sketchybar.enable;
   workspaces = [
     "1" "2" "3" "4" "5" "6" "7" "8" "9"
   ];
@@ -14,6 +15,11 @@ in
     launchd.enable = true;
     settings."config-version" = 2;
     settings.persistent-workspaces = workspaces;
+    # When focus crosses to the other monitor, move the cursor onto it. macOS
+    # doesn't always make a window on another monitor the key window on its own;
+    # this is AeroSpace's standard mitigation for having to click to focus.
+    # Fires only on a monitor change, not on every window focus.
+    settings."on-focused-monitor-changed" = [ "move-mouse monitor-lazy-center" ];
     # Custom configs do not inherit AeroSpace's default keyboard bindings.
     settings.mode = {
       main.binding = workspaceBindings // {
@@ -44,13 +50,14 @@ in
         alt-shift-l = [ "join-with right" "mode main" ];
       };
     };
-    # Reserve only the 36-point SketchyBar, without extra space below it.
-    # The MacBook's notch already reserves the bar's height on its display.
-    settings.gaps.outer.top = [
+    # With SketchyBar: reserve its 36 points (the MacBook's notch already does on
+    # the built-in display) and tell it about workspace changes.
+    # Without it: no top gap.
+    settings.gaps.outer.top = if sketchybar then [
       { monitor."^built-in retina display$" = 0; }
       36
-    ];
-    settings."exec-on-workspace-change" = [
+    ] else 0;
+    settings."exec-on-workspace-change" = lib.mkIf sketchybar [
       "/bin/bash"
       "-c"
       "${pkgs.sketchybar}/bin/sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE"
