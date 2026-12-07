@@ -6,14 +6,16 @@ in
   # tmux-256color's stock terminfo lacks underline colour/style (Setulc, Smulx), so
   # programs inside tmux (nvim) drew underlines in the text's colour. This adds
   # them; tmux passes them on to Ghostty (its client reports the usstyle feature).
-  home.file.".terminfo".source = pkgs.runCommand "tmux-256color-terminfo" { nativeBuildInputs = [ pkgs.ncurses ]; } ''
-    infocmp -x tmux-256color > src
-    printf '%s\n' \
-      ' Setulc=\E[58\:2\:\:%p1%{65536}%/%d\:%p1%{256}%/%{255}%&%d\:%p1%{255}%&%d%;m,' \
-      ' Smulx=\E[4\:%p1%dm,' >> src
-    mkdir -p $out
-    tic -x -o $out src
-  '';
+  home.file.".terminfo".source =
+    pkgs.runCommand "tmux-256color-terminfo" { nativeBuildInputs = [ pkgs.ncurses ]; }
+      ''
+        infocmp -x tmux-256color > src
+        printf '%s\n' \
+          ' Setulc=\E[58\:2\:\:%p1%{65536}%/%d\:%p1%{256}%/%{255}%&%d\:%p1%{255}%&%d%;m,' \
+          ' Smulx=\E[4\:%p1%dm,' >> src
+        mkdir -p $out
+        tic -x -o $out src
+      '';
 
   programs.tmux = {
 

@@ -1,6 +1,8 @@
-{pkgs, ...}: let
+{ pkgs, ... }:
+let
   palette = import ./burzum-palette.nix;
-in {
+in
+{
   home.packages = with pkgs; [
     nerd-fonts.iosevka
   ];

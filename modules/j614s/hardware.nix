@@ -6,25 +6,42 @@
 # ESP (vendorfw/firmware.cpio), which we don't have, so the trackpad, Wi-Fi
 # and Bluetooth firmware come from the store instead (pkgs/j614s-firmware.nix,
 # by hash); the kernel finds it on its normal firmware path.
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   hardware.firmware = [ (pkgs.callPackage ./pkgs/j614s-firmware.nix { }) ];
 
   # Our patches on top of nixos-aurora's kernel (./kernel-patches/*.patch, in
   # name order). None means Aurora's cached kernel is used as is.
-  boot.kernelPatches = map (name: { inherit name; patch = ./kernel-patches + "/${name}"; })
-    (lib.sort lib.lessThan (lib.filter (lib.hasSuffix ".patch")
-      (builtins.attrNames (builtins.readDir ./kernel-patches))));
+  boot.kernelPatches =
+    map
+      (name: {
+        inherit name;
+        patch = ./kernel-patches + "/${name}";
+      })
+      (
+        lib.sort lib.lessThan (
+          lib.filter (lib.hasSuffix ".patch") (builtins.attrNames (builtins.readDir ./kernel-patches))
+        )
+      );
   # nixos-aurora's GPU, display and AOP drivers built on their own with
   # ./gpu-patches (pkgs/aurora-gpu.nix), ./display-patches
   # (pkgs/aurora-display.nix) and ./aop-patches (pkgs/aurora-aop.nix), so
   # driver work rebuilds only the module, not the kernel.
   boot.extraModulePackages =
     let
-      patchesIn = dir: map (name: dir + "/${name}")
-        (lib.sort lib.lessThan (lib.filter (lib.hasSuffix ".patch")
-          (builtins.attrNames (builtins.readDir dir))));
+      patchesIn =
+        dir:
+        map (name: dir + "/${name}") (
+          lib.sort lib.lessThan (
+            lib.filter (lib.hasSuffix ".patch") (builtins.attrNames (builtins.readDir dir))
+          )
+        );
     in
     [
       (config.boot.kernelPackages.callPackage ./pkgs/aurora-gpu.nix {
@@ -59,7 +76,10 @@
     description = "Load the J614s Wi-Fi and Bluetooth drivers";
     wantedBy = [ "multi-user.target" ];
     after = [ "aurora-vendor-firmware.service" ];
-    before = [ "NetworkManager.service" "bluetooth.service" ];
+    before = [
+      "NetworkManager.service"
+      "bluetooth.service"
+    ];
     serviceConfig = {
       Type = "oneshot";
       RemainAfterExit = true;

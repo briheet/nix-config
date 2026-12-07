@@ -15,7 +15,12 @@
 let
   record-demo = pkgs.writeShellApplication {
     name = "record-demo";
-    runtimeInputs = with pkgs; [ wf-recorder slurp ffmpeg coreutils ];
+    runtimeInputs = with pkgs; [
+      wf-recorder
+      slurp
+      ffmpeg
+      coreutils
+    ];
     text = ''
       dir="$HOME/Videos"
       mkdir -p "$dir"

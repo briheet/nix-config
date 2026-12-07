@@ -3,7 +3,13 @@
 # build output, with ../gpu-patches/*.patch applied. Installed under
 # updates/, which depmod prefers over the in-tree copy, so the kernel itself
 # stays nixos-aurora's cached one and a patch change rebuilds only this.
-{ lib, stdenv, gnutar, kernel, patches ? [ ] }:
+{
+  lib,
+  stdenv,
+  gnutar,
+  kernel,
+  patches ? [ ],
+}:
 
 let
   release = kernel.modDirVersion;
@@ -27,7 +33,8 @@ stdenv.mkDerivation {
   inherit patches;
 
   makeFlags = flags ++ [
-    "-C" build
+    "-C"
+    build
     "M=$(PWD)/drivers/gpu/drm/asahi"
     "INSTALL_MOD_PATH=$(out)"
     "INSTALL_MOD_DIR=updates"

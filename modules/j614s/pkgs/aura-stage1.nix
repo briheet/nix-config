@@ -12,7 +12,13 @@
 # enroll-stage1.sh --raw (kmutil --raw --entry-point 2048
 # --lowest-virtual-address 0). Stage 2 stays m1n1/boot-ctxr.bin, the file
 # nixos-aurora updates on a T6040.
-{ runCommand, python3, aura, espPartuuid, stage2Path ? "m1n1/boot-ctxr.bin" }:
+{
+  runCommand,
+  python3,
+  aura,
+  espPartuuid,
+  stage2Path ? "m1n1/boot-ctxr.bin",
+}:
 
 runCommand "aura-stage1-j614s" { nativeBuildInputs = [ python3 ]; } ''
   tools=${aura}/share/aura/tools

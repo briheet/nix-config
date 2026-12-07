@@ -18,14 +18,30 @@
 #
 # Log in on the screen as root (no password, this image only), on the debug
 # UART, or over SSH with the keys in hosts/hetzner/secrets.txt.
-{ config, lib, pkgs, modulesPath, inputs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  modulesPath,
+  inputs,
+  ...
+}:
 
 let
   espPartuuid = config.hardware.j614s.boot.espPartuuid;
 
   install = pkgs.writeShellApplication {
     name = "j614s-install";
-    runtimeInputs = with pkgs; [ gptfdisk e2fsprogs util-linux coreutils gnugrep systemd config.system.build.nixos-install config.nix.package ];
+    runtimeInputs = with pkgs; [
+      gptfdisk
+      e2fsprogs
+      util-linux
+      coreutils
+      gnugrep
+      systemd
+      config.system.build.nixos-install
+      config.nix.package
+    ];
     text = ''
       disk=/dev/nvme0n1
       esp=/dev/disk/by-partuuid/${espPartuuid}
@@ -122,14 +138,44 @@ in
     # NixOS's PC defaults, which this kernel doesn't build.
     boot.initrd.includeDefaultModules = false;
     boot.initrd.availableKernelModules = [
-      "apple-mailbox" "apple_nvmem_spmi" "nvme_apple" "pinctrl-apple-gpio"
-      "macsmc" "macsmc-power" "macsmc-input" "macsmc-hwmon" "macsmc-reboot"
-      "i2c-pasemi-platform" "tps6598x" "sn201202x" "thunderbolt_apple" "apple-dart" "dwc3"
-      "dwc3-of-simple" "xhci-pci" "pcie-apple" "gpio_macsmc" "phy-apple-atc"
-      "nvmem_apple_efuses" "spi-apple" "spi-hid-apple" "spi-hid-apple-of"
-      "rtc-macsmc" "spmi-apple-controller" "apple-dockchannel" "dockchannel-hid"
-      "apple-rtkit-helper" "usb-storage" "xhci-plat-hcd" "usbhid" "hid_generic"
-      "nvme" "uas" "sd_mod" "vfat" "ext4"
+      "apple-mailbox"
+      "apple_nvmem_spmi"
+      "nvme_apple"
+      "pinctrl-apple-gpio"
+      "macsmc"
+      "macsmc-power"
+      "macsmc-input"
+      "macsmc-hwmon"
+      "macsmc-reboot"
+      "i2c-pasemi-platform"
+      "tps6598x"
+      "sn201202x"
+      "thunderbolt_apple"
+      "apple-dart"
+      "dwc3"
+      "dwc3-of-simple"
+      "xhci-pci"
+      "pcie-apple"
+      "gpio_macsmc"
+      "phy-apple-atc"
+      "nvmem_apple_efuses"
+      "spi-apple"
+      "spi-hid-apple"
+      "spi-hid-apple-of"
+      "rtc-macsmc"
+      "spmi-apple-controller"
+      "apple-dockchannel"
+      "dockchannel-hid"
+      "apple-rtkit-helper"
+      "usb-storage"
+      "xhci-plat-hcd"
+      "usbhid"
+      "hid_generic"
+      "nvme"
+      "uas"
+      "sd_mod"
+      "vfat"
+      "ext4"
     ];
     # Macs have no TPM, and this kernel has no TPM drivers (as Aurora's).
     boot.initrd.systemd.tpm2.enable = false;
@@ -140,7 +186,11 @@ in
     boot.consoleLogLevel = lib.mkForce 7;
     # aura drops stdout-path on a non-debug boot, so earlycon names the
     # UART (DockChannel channel 1's data window, ../dts/j614s-debug-uart.dtsi).
-    boot.kernelParams = [ "earlycon=dockchannel,0x50883c000" "console=tty0" "console=ttyDC0" ];
+    boot.kernelParams = [
+      "earlycon=dockchannel,0x50883c000"
+      "console=tty0"
+      "console=ttyDC0"
+    ];
 
     users.users.root.hashedPassword = lib.mkForce "";
     services.getty.autologinUser = "root";
@@ -159,10 +209,16 @@ in
     users.users.root.openssh.authorizedKeys.keyFiles = [ ../../hosts/hetzner/secrets.txt ];
 
     nix.settings = {
-      experimental-features = [ "nix-command" "flakes" ];
+      experimental-features = [
+        "nix-command"
+        "flakes"
+      ];
       extra-substituters = [ "https://aurorasilicon.org/nixos-aurora/cache" ];
       extra-trusted-public-keys = [ "aurora-nixos-1:ZxmPNEWsrzgXai+W+dlTE8cachb1xaatfXKK8X8go14=" ];
     };
-    environment.systemPackages = [ install pkgs.git ];
+    environment.systemPackages = [
+      install
+      pkgs.git
+    ];
   };
 }

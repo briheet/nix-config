@@ -9,7 +9,12 @@
 # Hyprland config: ~/.config/hypr/hyprland.lua (home-manager or your own).
 #
 # Log in on the screen (greetd/tuigreet); it starts Hyprland.
-{ lib, pkgs, inputs, ... }:
+{
+  lib,
+  pkgs,
+  inputs,
+  ...
+}:
 
 {
   config = {

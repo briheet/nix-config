@@ -6,7 +6,10 @@ in
 {
   # Elixir LSP, started the same way as in Helix
   expert = {
-    cmd = [ (lib.getExe expert.expert) "--stdio" ];
+    cmd = [
+      (lib.getExe expert.expert)
+      "--stdio"
+    ];
     env.SHELL = "${expert.expertShell}";
     init_options = expert.initOptions;
   };

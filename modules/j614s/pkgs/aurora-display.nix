@@ -3,7 +3,13 @@
 # ../display-patches/*.patch applied. Installed under updates/, which depmod
 # prefers over the in-tree copy, so the kernel stays nixos-aurora's cached one
 # and a patch change rebuilds only this (as ./aurora-gpu.nix does for the GPU).
-{ lib, stdenv, gnutar, kernel, patches ? [ ] }:
+{
+  lib,
+  stdenv,
+  gnutar,
+  kernel,
+  patches ? [ ],
+}:
 
 let
   release = kernel.modDirVersion;
@@ -27,7 +33,8 @@ stdenv.mkDerivation {
   inherit patches;
 
   makeFlags = flags ++ [
-    "-C" build
+    "-C"
+    build
     "M=$(PWD)/drivers/gpu/drm/apple"
     "INSTALL_MOD_PATH=$(out)"
     "INSTALL_MOD_DIR=updates"

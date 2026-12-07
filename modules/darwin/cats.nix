@@ -1,4 +1,9 @@
-{ inputs, config, pkgs, ... }:
+{
+  inputs,
+  config,
+  pkgs,
+  ...
+}:
 {
   imports = [ inputs.cats.homeManagerModules.default ];
 
@@ -13,8 +18,15 @@
       large.enable = true;
       medium.enable = true;
       small.enable = true;
-      small.variants = [ "spend" "agents" "burn-rate" ];
-      medium.variants = [ "providers" "agents" ];
+      small.variants = [
+        "spend"
+        "agents"
+        "burn-rate"
+      ];
+      medium.variants = [
+        "providers"
+        "agents"
+      ];
       font = {
         package = pkgs.nerd-fonts.jetbrains-mono;
         family = "JetBrainsMono Nerd Font";

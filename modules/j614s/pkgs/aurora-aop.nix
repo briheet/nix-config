@@ -5,7 +5,13 @@
 # installed under updates/, so the kernel stays nixos-aurora's cached one.
 # Only aop.ko is built: a one-line Kbuild replaces the directory's Makefile,
 # so the other drivers in drivers/soc/apple stay the kernel's own.
-{ lib, stdenv, gnutar, kernel, patches ? [ ] }:
+{
+  lib,
+  stdenv,
+  gnutar,
+  kernel,
+  patches ? [ ],
+}:
 
 let
   release = kernel.modDirVersion;
@@ -30,7 +36,8 @@ stdenv.mkDerivation {
   '';
 
   makeFlags = flags ++ [
-    "-C" build
+    "-C"
+    build
     "M=$(PWD)/drivers/soc/apple"
     "INSTALL_MOD_PATH=$(out)"
     "INSTALL_MOD_DIR=updates"

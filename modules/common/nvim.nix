@@ -28,6 +28,7 @@
       source = ./nvim/lua;
       recursive = true;
     };
-    "nvim/lua/nixcfg.lua".text = "return " + lib.generators.toLua { } (import ./nvim/nixcfg.nix { inherit pkgs lib; });
+    "nvim/lua/nixcfg.lua".text =
+      "return " + lib.generators.toLua { } (import ./nvim/nixcfg.nix { inherit pkgs lib; });
   };
 }

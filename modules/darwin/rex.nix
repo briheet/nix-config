@@ -4,12 +4,20 @@
 # `rex-update` installs the newest appcast build if it is newer than the installed
 # one; a running Rex is quit and reopened. Run it by hand; it is kept out of
 # activation so `darwin-rebuild switch` does not wait on the network.
-{ config, pkgs, lib, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
 
 let
   rex-update = pkgs.writeShellApplication {
     name = "rex-update";
-    runtimeInputs = [ pkgs.curl pkgs.libxml2 ];
+    runtimeInputs = [
+      pkgs.curl
+      pkgs.libxml2
+    ];
     # Syntax check only: the default shellcheck makes every evaluation pull in
     # the Haskell package set (~10% of `darwin-rebuild` eval time).
     checkPhase = ''${pkgs.stdenv.shellDryRun} "$target"'';

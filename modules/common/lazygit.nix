@@ -40,9 +40,15 @@ in
         #   markedBaseCommitFgColor = [ "#ebcb8b" ];
         #   markedBaseCommitBgColor = [ "#434c5e" ];
         theme = {
-          activeBorderColor = [ c.green "bold" ];
+          activeBorderColor = [
+            c.green
+            "bold"
+          ];
           inactiveBorderColor = [ c.surface2 ];
-          searchingActiveBorderColor = [ c.yellow "bold" ];
+          searchingActiveBorderColor = [
+            c.yellow
+            "bold"
+          ];
           optionsTextColor = [ c.subtext1 ];
           selectedLineBgColor = [ c.surface0 ];
           inactiveViewSelectedLineBgColor = [ c.surface0 ];

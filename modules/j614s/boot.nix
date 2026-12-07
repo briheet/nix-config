@@ -20,7 +20,13 @@
 # `aura-status` shows what booted. On the ESP:
 #   aura/stage1.bin, .md5, stage1.version, enroll-stage1.sh, install-stage1.sh
 #   aura-proxy   (touch it) Stage 1 waits for a host on USB: the aura proxy
-{ config, lib, pkgs, inputs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  inputs,
+  ...
+}:
 
 let
   cfg = config.hardware.j614s.boot;
@@ -28,11 +34,18 @@ let
   # (boot.m1n1CustomLogo, as nixos-aurora's own modules apply it).
   # With ./aura-patches applied (name order).
   aura = (pkgs.m1n1.override { customLogo = config.boot.m1n1CustomLogo; }).overrideAttrs (old: {
-    patches = (old.patches or [ ]) ++ map (name: ./aura-patches + "/${name}")
-      (lib.sort lib.lessThan (lib.filter (lib.hasSuffix ".patch")
-        (builtins.attrNames (builtins.readDir ./aura-patches))));
+    patches =
+      (old.patches or [ ])
+      ++ map (name: ./aura-patches + "/${name}") (
+        lib.sort lib.lessThan (
+          lib.filter (lib.hasSuffix ".patch") (builtins.attrNames (builtins.readDir ./aura-patches))
+        )
+      );
   });
-  stage1 = pkgs.callPackage ./pkgs/aura-stage1.nix { inherit aura; inherit (cfg) espPartuuid; };
+  stage1 = pkgs.callPackage ./pkgs/aura-stage1.nix {
+    inherit aura;
+    inherit (cfg) espPartuuid;
+  };
   stage2 = pkgs.callPackage ./pkgs/bringup-stage2.nix {
     inherit aura;
     uBoot = pkgs.uboot-asahi;
@@ -116,7 +129,11 @@ in
   };
 
   config = {
-    system.build = { auraStage1 = stage1; auraStage2 = stage2; inherit installStage1; };
+    system.build = {
+      auraStage1 = stage1;
+      auraStage2 = stage2;
+      inherit installStage1;
+    };
 
     # nixos-aurora's Stage 2 updater commits a trial only when every device
     # tree device has bound; on the J614s sound-jack stays deferred, so no
@@ -139,7 +156,10 @@ in
     fileSystems.${esp} = {
       device = "/dev/disk/by-partuuid/${cfg.espPartuuid}";
       fsType = "vfat";
-      options = [ "fmask=0077" "dmask=0077" ];
+      options = [
+        "fmask=0077"
+        "dmask=0077"
+      ];
     };
     # Kernels and initrds of every generation GRUB lists go on the 4 GB ESP.
     boot.loader.grub.configurationLimit = lib.mkDefault 8;

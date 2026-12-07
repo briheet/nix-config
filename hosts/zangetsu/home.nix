@@ -1,4 +1,4 @@
-{...}: {
+{ ... }: {
   imports = [
     ../../modules/common/helix.nix
     ../../modules/common/nvim.nix
