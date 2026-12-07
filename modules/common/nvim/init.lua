@@ -22,6 +22,18 @@ vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "TermClose", "TermLeave
     if vim.fn.mode() ~= "c" then vim.cmd.checktime() end
   end,
 })
+-- Open .parquet as a read-only text view, one field per line (duckdb comes from tools.nix).
+vim.api.nvim_create_autocmd("BufReadCmd", {
+  pattern = "*.parquet",
+  callback = function(ev)
+    local path = vim.fn.fnamemodify(ev.file, ":p"):gsub("'", "''")
+    local out = vim.fn.systemlist({ "duckdb", "-line", "-c", "SELECT * FROM '" .. path .. "'" })
+    vim.api.nvim_buf_set_lines(ev.buf, 0, -1, false, out)
+    vim.bo[ev.buf].buftype = "nowrite"
+    vim.bo[ev.buf].modifiable = false
+  end,
+})
+
 vim.keymap.set("n", "<leader>\\", "<cmd>vsplit<cr>", { desc = "Split side by side" })
 vim.keymap.set("n", "<leader>-", "<cmd>split<cr>", { desc = "Split below" })
 

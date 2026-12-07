@@ -39,6 +39,11 @@
           url = "*.md";
           run = ''piper -- CLICOLOR_FORCE=1 glow -w=$w -s=dark "$1"'';
         }
+        {
+          # parquet as a table (first 200 rows); duckdb comes from tools.nix
+          url = "*.parquet";
+          run = ''piper -- duckdb -c "SELECT * FROM '$1' LIMIT 200"'';
+        }
       ];
 
       opener.edit = [

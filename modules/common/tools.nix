@@ -38,6 +38,7 @@
     direnv
     uv
     mosh
+    duckdb
   ];
 
 }
