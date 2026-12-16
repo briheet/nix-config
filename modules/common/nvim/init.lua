@@ -36,6 +36,10 @@ vim.api.nvim_create_autocmd("BufReadCmd", {
 
 vim.keymap.set("n", "<leader>\\", "<cmd>vsplit<cr>", { desc = "Split side by side" })
 vim.keymap.set("n", "<leader>-", "<cmd>split<cr>", { desc = "Split below" })
+vim.keymap.set("n", "<leader>wh", "<C-w>h", { desc = "Window left" })
+vim.keymap.set("n", "<leader>wj", "<C-w>j", { desc = "Window down" })
+vim.keymap.set("n", "<leader>wk", "<C-w>k", { desc = "Window up" })
+vim.keymap.set("n", "<leader>wl", "<C-w>l", { desc = "Window right" })
 
 -- lazy.nvim: installs itself on first start, then plugins from lua/plugins/*.lua
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"

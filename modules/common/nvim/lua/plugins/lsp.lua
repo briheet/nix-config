@@ -2,6 +2,7 @@
 -- for lua_ls/bashls/jsonls/yamlls, programs.neovim.extraPackages (modules/common/nvim.nix);
 -- nvim-lspconfig only supplies each server's settings for vim.lsp.enable.
 -- Built-in keys: K hover, grn rename, gra code action, gO symbols,
+-- <leader>ca code action, <leader>cf / :LspFixAll, <leader>co / :LspOrganizeImports,
 -- [d ]d diagnostics, <C-s> signature help. gd/grr/gri/grt open in Telescope (below).
 return {
   "neovim/nvim-lspconfig",
@@ -45,6 +46,9 @@ return {
       "jsonls",
       "yamlls",
     })
+    -- C/C++: clangd is not installed by Nix; on macOS use Xcode's /usr/bin/clangd
+    -- (it knows the macOS SDK headers). Skipped where no clangd is on PATH.
+    if vim.fn.executable("clangd") == 1 then vim.lsp.enable("clangd") end
 
     vim.diagnostic.config({ virtual_text = true, severity_sort = true })
 
@@ -55,5 +59,16 @@ return {
     map("grr", "lsp_references", "References")
     map("gri", "lsp_implementations", "Implementations")
     map("grt", "lsp_type_definitions", "Type definition")
+
+    -- Code actions. `only` matches by prefix, so "source.fixAll" also matches
+    -- "source.fixAll.ruff"; apply = true runs it without a menu when exactly one matches.
+    local source_action = function(kind)
+      return function() vim.lsp.buf.code_action({ context = { only = { kind }, diagnostics = {} }, apply = true }) end
+    end
+    vim.api.nvim_create_user_command("LspFixAll", source_action("source.fixAll"), { desc = "Apply all auto-fixes in file" })
+    vim.api.nvim_create_user_command("LspOrganizeImports", source_action("source.organizeImports"), { desc = "Organize imports" })
+    vim.keymap.set({ "n", "x" }, "<leader>ca", vim.lsp.buf.code_action, { desc = "Code action (cursor)" })
+    vim.keymap.set("n", "<leader>cf", "<cmd>LspFixAll<cr>", { desc = "Fix all in file" })
+    vim.keymap.set("n", "<leader>co", "<cmd>LspOrganizeImports<cr>", { desc = "Organize imports" })
   end,
 }

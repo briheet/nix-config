@@ -6,7 +6,12 @@ return {
   event = "VeryLazy",
   dependencies = {
     "MunifTanjim/nui.nvim",
-    "rcarriga/nvim-notify",
+    {
+      "rcarriga/nvim-notify",
+      -- The colorscheme leaves NotifyBackground without a background colour;
+      -- nvim-notify needs one to fade popups, so give it the terminal black.
+      opts = { background_colour = "#000000" },
+    },
   },
   opts = {
     cmdline = { view = "cmdline_popup" }, -- ':' in a floating box near the top-center
